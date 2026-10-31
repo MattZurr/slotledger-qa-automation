@@ -490,6 +490,64 @@ describe("createBooking", () => {
       error: "INVALID_DATE",
     });
   });
+  test("reject booking creation for a booking id above limit", () => {
+    const user: User = { id: 7, name: "Alice", role: "booker" };
+    const rooms: Room[] = [{ id: 12, name: "Room A", capacity: 10 }];
+    const bookings: Booking[] = [
+      {
+        id: Number.MAX_SAFE_INTEGER,
+        roomId: 12,
+        userId: 7,
+        date: "2026-10-30",
+        startTime: "09:00",
+        endTime: "10:00",
+        createdAt: "2024-06-01T08:00:00Z",
+      }];
+    const input = {
+      roomId: 12,
+      date: "2026-10-30",
+      startTime: "10:00",
+      endTime: "11:00",
+    };
+    const bookingsBefore = structuredClone(bookings);
+    expect(createBooking(input, bookings, user, rooms)).toEqual({
+      success: false,
+      error: "BOOKING_ID_LIMIT_REACHED",
+    });
+    expect(bookings).toEqual(bookingsBefore);
+  });
+  test("creates new booking with a max limit booking id", () => {
+    const user: User = { id: 7, name: "Alice", role: "booker" };
+    const rooms: Room[] = [{ id: 12, name: "Room A", capacity: 10 }];
+    const bookings: Booking[] = [
+      {
+        id: Number.MAX_SAFE_INTEGER - 1,
+        roomId: 12,
+        userId: 7,
+        date: "2026-10-30",
+        startTime: "09:00",
+        endTime: "10:00",
+        createdAt: "2024-06-01T08:00:00Z",
+      }];
+    const input = {
+      roomId: 12,
+      date: "2026-10-30",
+      startTime: "10:00",
+      endTime: "11:00",
+    };
+    expect(createBooking(input, bookings, user, rooms)).toEqual({
+      success: true,
+      booking: {
+        id: Number.MAX_SAFE_INTEGER,
+        userId: 7,
+        roomId: 12,
+        date: "2026-10-30",
+        startTime: "10:00",
+        endTime: "11:00",
+        createdAt: "2024-06-01T08:00:00.000Z",
+      },
+    })
+  });
 });
 
 describe("dateValidation", () => {

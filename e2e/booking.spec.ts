@@ -1,18 +1,15 @@
 import { test, expect } from "@playwright/test";
+import { BookingPage } from "./pages/BookingPage";
 
 test("creates a booking and preserves it after reload", async ({ page }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:00");
-  await page.getByLabel("End time", { exact: true }).fill("10:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.roomSelect.selectOption({ label: "Room A" });
+  await bookingPage.dateInput.fill("2026-10-19");
+  await bookingPage.startTimeInput.fill("09:00");
+  await bookingPage.endTimeInput.fill("10:00");
+  await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
     .getByRole("listitem");

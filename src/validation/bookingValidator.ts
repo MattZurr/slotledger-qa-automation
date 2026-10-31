@@ -101,6 +101,9 @@ export function createBooking(
       maxId = booking.id;
     }
   }
+  if (maxId >= Number.MAX_SAFE_INTEGER) {
+    return { success: false, error: "BOOKING_ID_LIMIT_REACHED" };
+  }
   const createdAt = new Date().toISOString();
   const id = maxId + 1;
   const newBooking: Booking = {

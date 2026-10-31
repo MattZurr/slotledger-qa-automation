@@ -24,7 +24,8 @@ export type CreateBookingResult =
         | "ROOM_NOT_FOUND"
         | "INVALID_TIME"
         | "INVALID_DATE"
-        | "ROOM_OVERLAP";
+        | "ROOM_OVERLAP"
+        | "BOOKING_ID_LIMIT_REACHED";
     };
 
 export type LoadBookingsResult =

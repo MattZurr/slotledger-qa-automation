@@ -223,6 +223,7 @@ const bookingErrorMessages = {
   INVALID_TIME: "Choose an end time later than the start time on the same day.",
   INVALID_DATE: "Choose a valid date.",
   ROOM_OVERLAP: "This room is already booked for the selected time.",
+  BOOKING_ID_LIMIT_REACHED: "Cannot create a booking because the booking ID limit has been reached."
 };
 
 bookingForm.addEventListener("submit", (event) => {
