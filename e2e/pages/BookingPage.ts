@@ -22,4 +22,11 @@ export class BookingPage {
     async goto() {
         await this.page.goto("./");
     }
+
+    async fillForm(roomLabel: string, date: string, startTime: string, endTime: string) {
+        await this.roomSelect.selectOption({ label: roomLabel});
+        await this.dateInput.fill(date);
+        await this.startTimeInput.fill(startTime);
+        await this.endTimeInput.fill(endTime);
+    }
 }

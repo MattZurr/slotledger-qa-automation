@@ -5,10 +5,7 @@ test("creates a booking and preserves it after reload", async ({ page }) => {
   const bookingPage = new BookingPage(page);
   await bookingPage.goto();
   await expect(bookingPage.heading).toBeVisible();
-  await bookingPage.roomSelect.selectOption({ label: "Room A" });
-  await bookingPage.dateInput.fill("2026-10-19");
-  await bookingPage.startTimeInput.fill("09:00");
-  await bookingPage.endTimeInput.fill("10:00");
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:00", "10:00");
   await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
@@ -28,18 +25,11 @@ test("creates a booking and preserves it after reload", async ({ page }) => {
 });
 
 test("rejects an overlapping booking", async ({ page }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:00");
-  await page.getByLabel("End time", { exact: true }).fill("10:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:00", "10:00");
+  await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
     .getByRole("listitem");
@@ -56,13 +46,8 @@ test("rejects an overlapping booking", async ({ page }) => {
   await expect(booking).toContainText("2026-10-19");
   await expect(booking).toContainText("09:00 – 10:00");
 
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:30");
-  await page.getByLabel("End time", { exact: true }).fill("10:30");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:30", "10:30");
+  await bookingPage.createBookingButton.click();
   const errorOverlapMessage = page.getByText(
     "This room is already booked for the selected time.",
   );
@@ -80,18 +65,11 @@ test("rejects an overlapping booking", async ({ page }) => {
 });
 
 test("rejects an end time before the start time", async ({ page }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("10:00");
-  await page.getByLabel("End time", { exact: true }).fill("09:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "10:00", "09:00");
+  await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
     .getByRole("listitem");
@@ -103,18 +81,11 @@ test("rejects an end time before the start time", async ({ page }) => {
 });
 
 test("allows back-to-back bookings in the same room", async ({ page }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:00");
-  await page.getByLabel("End time", { exact: true }).fill("10:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:00", "10:00");
+  await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
     .getByRole("listitem");
@@ -141,18 +112,11 @@ test("allows back-to-back bookings in the same room", async ({ page }) => {
 test("allows bookings at the same time in different rooms", async ({
   page,
 }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:00");
-  await page.getByLabel("End time", { exact: true }).fill("10:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:00", "10:00");
+  await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
     .getByRole("listitem");
@@ -179,18 +143,11 @@ test("allows bookings at the same time in different rooms", async ({
 test("allows bookings at the same time on different dates", async ({
   page,
 }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:00");
-  await page.getByLabel("End time", { exact: true }).fill("10:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:00", "10:00");
+  await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
     .getByRole("listitem");
@@ -215,18 +172,11 @@ test("allows bookings at the same time on different dates", async ({
 });
 
 test("rejects a booking with equal start and end times", async ({ page }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:00");
-  await page.getByLabel("End time", { exact: true }).fill("09:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:00", "09:00");
+  await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
     .getByRole("listitem");
@@ -241,18 +191,11 @@ test("rejects a booking with equal start and end times", async ({ page }) => {
 test("allows creating a booking after correcting an invalid end time", async ({
   page,
 }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("10:00");
-  await page.getByLabel("End time", { exact: true }).fill("09:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "10:00", "09:00");
+  await bookingPage.createBookingButton.click();
 
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
@@ -313,18 +256,11 @@ test("blocks booking creation and preserves malformed stored data", async ({
 test("preserves existing bookings when saving a new booking fails", async ({
   page,
 }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:00");
-  await page.getByLabel("End time", { exact: true }).fill("10:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:00", "10:00");
+  await bookingPage.createBookingButton.click();
   const booking = page
     .getByRole("list", { name: "Saved bookings" })
     .getByRole("listitem");
@@ -344,13 +280,8 @@ test("preserves existing bookings when saving a new booking fails", async ({
     };
   });
 
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("10:00");
-  await page.getByLabel("End time", { exact: true }).fill("11:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  await bookingPage.fillForm("Room A", "2026-10-19", "10:00", "11:00");
+  await bookingPage.createBookingButton.click();
   await expect(
     page
       .getByRole("status")
@@ -456,18 +387,11 @@ test("blocks booking creation when date is invalid", async ({ page }) => {
 test("allows retrying a booking after a temporary storage write failure", async ({
   page,
 }) => {
-  await page.goto("./");
-  const heading = page.getByRole("heading", {
-    name: "Book a room",
-  });
-  await expect(heading).toBeVisible();
-  await page
-    .getByLabel("Room", { exact: true })
-    .selectOption({ label: "Room A" });
-  await page.getByLabel("Date", { exact: true }).fill("2026-10-19");
-  await page.getByLabel("Start time", { exact: true }).fill("09:00");
-  await page.getByLabel("End time", { exact: true }).fill("10:00");
-  await page.getByRole("button", { name: "Create booking" }).click();
+  const bookingPage = new BookingPage(page);
+  await bookingPage.goto();
+  await expect(bookingPage.heading).toBeVisible();
+  await bookingPage.fillForm("Room A", "2026-10-19", "09:00", "10:00");
+  await bookingPage.createBookingButton.click();
 
   await page.evaluate(() => {
     const originalSetItem = Storage.prototype.setItem;
