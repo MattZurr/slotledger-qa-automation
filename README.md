@@ -6,7 +6,7 @@
 
 The application is deliberately simple; the focus is on **turning business requirements and risks into reliable automated checks**, including invalid input, corrupted stored data and persistence failures—not just happy-path tests.
 
-**[Live demo](https://mattzurr.github.io/slotledger-qa-automation/)** · **[Playwright tests](e2e/booking.spec.ts)** · **[Vitest tests](src/validation/bookingValidator.test.ts)** · **[GitHub Actions](https://github.com/MattZurr/slotledger-qa-automation/actions/runs/40752567218)** · **[QA assessment](docs/QA_RELEASE_CHECK.md)**
+**[Live demo](https://mattzurr.github.io/slotledger-qa-automation/)** · **[Playwright tests](e2e/booking.spec.ts)** · **[Vitest tests](src/validation/bookingValidator.test.ts)** · **[GitHub Actions](https://github.com/MattZurr/slotledger-qa-automation/actions/runs/41434988731)** · **[QA assessment](docs/QA_RELEASE_CHECK.md)**
 
 ![SlotLedger room-booking interface](docs/screenshots/slotledger-demo.png)
 
@@ -25,14 +25,14 @@ My approach is **risk-based**: I identify what can go wrong in a booking workflo
 
 ## Automated tests and evidence
 
-**Latest verified CI — 28 October 2026 (`815bb23`):**
+**Latest verified CI — 2 November 2026 (`1569fb0`):**
 
-- **93/93 Vitest tests passed** — business validation, booking creation and storage behavior.
+- **95/95 Vitest tests passed** — business validation, booking creation and storage behavior.
 - **17/17 Playwright tests passed** — end-to-end flows in Chromium.
 - **Production build passed**, and the Playwright report was uploaded.
 - **GitHub Pages deployment succeeded.**
 
-Evidence: [GitHub Actions run 40752567218](https://github.com/MattZurr/slotledger-qa-automation/actions/runs/40752567218) for commit [`815bb23`](https://github.com/MattZurr/slotledger-qa-automation/commit/815bb23d1061fc623754a1335e12cf8e7bd92507).
+Evidence: [GitHub Actions run 41434988731](https://github.com/MattZurr/slotledger-qa-automation/actions/runs/41434988731) for commit [`1569fb0`](https://github.com/MattZurr/slotledger-qa-automation/commit/1569fb095bc882c800301b43fee86d6d1f047c24).
 
 Vitest covers business logic and storage handling. Playwright verifies browser interactions and persistence, including failure scenarios. The CI browser suite runs against a local Vite server; a **separate hosted-demo smoke check** was completed on 20 October 2026. CI success alone is not presented as full production or cross-browser validation.
 
@@ -46,7 +46,7 @@ For the detailed risk assessment, verified evidence and remaining gaps, see [QA 
 | --- | --- |
 | [`src/validation/`](src/validation/) | Booking rules, validation and unit tests |
 | [`src/storage/`](src/storage/) | Storage validation, persistence and tests |
-| [`e2e/booking.spec.ts`](e2e/booking.spec.ts) | Browser-based regression scenarios |
+| [`e2e/booking.spec.ts`](e2e/booking.spec.ts) | Browser regression scenarios with a shared [BookingPage](e2e/pages/BookingPage.ts) for reusable UI actions |
 | [`.github/workflows/ci-pages.yml`](.github/workflows/ci-pages.yml) | Automated checks and deployment |
 
 ## Run locally
@@ -66,7 +66,7 @@ The app uses browser-local storage and requires no backend or credentials.
 
 ## Scope and limitations
 
-SlotLedger is an **educational single-user demo**, not a production booking service. It has fixed rooms and a sample user, with no authentication, shared database or cross-device synchronization. Browser E2E coverage currently targets Chromium. Further limitations and the documented tooling dependency finding are described in the [QA assessment](docs/QA_RELEASE_CHECK.md).
+SlotLedger is an **educational single-user demo**, not a production booking service. It has fixed rooms and a sample user, with no authentication, shared database or cross-device synchronization. Browser E2E coverage currently targets Chromium. Further limitations and the reported dependency findings are described in the [QA assessment](docs/QA_RELEASE_CHECK.md).
 
 ## Development approach
 
