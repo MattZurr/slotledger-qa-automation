@@ -6,7 +6,7 @@
 
 The application is deliberately simple; the focus is on **turning business requirements and risks into reliable automated checks**, including invalid input, corrupted stored data and persistence failures—not just happy-path tests.
 
-**[Live demo](https://mattzurr.github.io/slotledger-qa-automation/)** · **[Playwright tests](e2e/booking.spec.ts)** · **[Cypress tests](cypress/e2e/booking.cy.ts)** · **[Vitest tests](src/validation/bookingValidator.test.ts)** · **[GitHub Actions](https://github.com/MattZurr/slotledger-qa-automation/actions/runs/41434988731)** · **[QA assessment](docs/QA_RELEASE_CHECK.md)**
+**[Live demo](https://mattzurr.github.io/slotledger-qa-automation/)** · **[Playwright tests](e2e/booking.spec.ts)** · **[Cypress tests](cypress/e2e/booking.cy.ts)** · **[Vitest tests](src/validation/bookingValidator.test.ts)** · **[GitHub Actions](https://github.com/MattZurr/slotledger-qa-automation/actions/runs/49329966882)** · **[QA assessment](docs/QA_RELEASE_CHECK.md)**
 
 ![SlotLedger room-booking interface](docs/screenshots/slotledger-demo.png)
 
@@ -25,16 +25,18 @@ My approach is **risk-based**: I identify what can go wrong in a booking workflo
 
 ## Automated tests and evidence
 
-**Latest verified CI — 2 November 2026 (`1569fb0`):**
+**Latest verified CI — 14 December 2026 (`1beaa97`):**
 
 - **95/95 Vitest tests passed** — business validation, booking creation and storage behavior.
 - **17/17 Playwright tests passed** — end-to-end flows in Chromium.
+- **4/4 Cypress tests passed** — core flows and browser-storage checks in Chrome.
 - **Production build passed**, and the Playwright report was uploaded.
+- **Dependency install reported 0 known vulnerabilities.**
 - **GitHub Pages deployment succeeded.**
 
-Evidence: [GitHub Actions run 41434988731](https://github.com/MattZurr/slotledger-qa-automation/actions/runs/41434988731) for commit [`1569fb0`](https://github.com/MattZurr/slotledger-qa-automation/commit/1569fb095bc882c800301b43fee86d6d1f047c24).
+Evidence: [GitHub Actions run 49329966882](https://github.com/MattZurr/slotledger-qa-automation/actions/runs/49329966882) for commit [`1beaa97`](https://github.com/MattZurr/slotledger-qa-automation/commit/1beaa97116e82bba8ebf4e96195547b77b1dedc0).
 
-Vitest covers business logic and storage handling. Playwright verifies browser interactions and persistence, including failure scenarios. A separate Cypress suite checks the core booking flows in Chrome and inspects the browser layer directly: the JSON saved to `localStorage`, the absence of a write attempt after rejected input (spy), and a simulated write failure with a pre-seeded booking (stub). The Cypress suite runs in CI as well. The CI browser suite runs against a local Vite server; a **separate hosted-demo smoke check** was completed on 20 October 2026. CI success alone is not presented as full production or cross-browser validation.
+Vitest covers business logic and storage handling. Playwright verifies browser interactions and persistence, including failure scenarios. A separate Cypress suite checks the core booking flows in Chrome and inspects the browser layer directly: the JSON saved to `localStorage`, the absence of a write attempt after rejected input (spy), and a simulated write failure with a pre-seeded booking (stub). Both browser suites run in CI against a local Vite server; a **separate hosted-demo smoke check** was completed on 14 December 2026, after the latest deployment. CI success alone is not presented as full production or cross-browser validation.
 
 For the detailed risk assessment, verified evidence and remaining gaps, see [QA Release Check](docs/QA_RELEASE_CHECK.md).
 
