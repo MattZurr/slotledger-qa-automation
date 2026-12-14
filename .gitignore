@@ -26,6 +26,8 @@ coverage/
 test-results/
 playwright-report/
 blob-report/
+cypress/screenshots/
+cypress/videos/
 
 # Editor directories and files
 .vscode/*
